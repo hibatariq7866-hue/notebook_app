@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: #11161f;
+}
+
+/* Custom scrollbar for the dark sidebar */
+.sidebar-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(251, 247, 239, 0.15);
+  border-radius: 3px;
+}
+
+/* Flashcard flip */
+.flip-card {
+  perspective: 1200px;
+}
+.flip-card-inner {
+  transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+}
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+.flip-card-face {
+  backface-visibility: hidden;
+  position: absolute;
+  inset: 0;
+}
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-card-inner {
+    transition: none;
+  }
+}
+
+/* Markdown content inside notes */
+.notes-content h1,
+.notes-content h2,
+.notes-content h3 {
+  font-family: "Fraunces", serif;
+  color: #1b2430;
+}
+.notes-content h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+.notes-content h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 2px solid #d97b3f;
+  display: inline-block;
+  padding-bottom: 2px;
+}
+.notes-content h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-top: 1.1rem;
+  margin-bottom: 0.4rem;
+}
+.notes-content p {
+  margin-bottom: 0.75rem;
+  line-height: 1.7;
+  color: #2a2a2a;
+}
+.notes-content ul,
+.notes-content ol {
+  margin-bottom: 0.75rem;
+  padding-left: 1.4rem;
+}
+.notes-content li {
+  margin-bottom: 0.35rem;
+  line-height: 1.6;
+}
+.notes-content strong {
+  color: #b8612b;
+  font-weight: 700;
+}
+.notes-content code {
+  background: #f1ead9;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.9em;
+}
+.notes-content blockquote {
+  border-left: 3px solid #7c9885;
+  padding-left: 1rem;
+  color: #4a5a4f;
+  font-style: italic;
+  margin: 0.75rem 0;
+}
